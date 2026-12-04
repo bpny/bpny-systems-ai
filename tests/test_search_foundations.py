@@ -16,7 +16,8 @@ CANONICAL = 'https://www.bpnyconsulting.tech/'
 def read(path):
     base = os.environ.get('BPNY_TEST_URL')
     if base:
-        with urlopen(base.rstrip('/') + '/' + path, timeout=30) as response:
+        request_path = '' if path == 'index.html' else path
+        with urlopen(base.rstrip('/') + '/' + request_path, timeout=30) as response:
             assert response.status == 200
             return response.read().decode()
     return (ROOT / path).read_text()

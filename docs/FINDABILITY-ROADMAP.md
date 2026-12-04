@@ -14,7 +14,8 @@
 - Domain attached to the existing Vercel project bpny-systems-ai in bpnys-projects.
 - Root redirects to www; HTTPS now passed from the execution environment.
 - Naming cleanup preserves the Paper & Ink visual design and current services.
-- Redirect old web hosts to the new canonical host without changing mail DNS.
+- Redirect old web hosts to the new canonical host without changing mail DNS. The www.bpnyitai.com redirect is explicitly configured as a 308 in Vercel project-domain settings and verified by live request; bpnyitai.com currently takes its existing 307 hop to www first.
+- Verified production release: PR #3, merge 058533608c904bd34fbb4a4d3ac67d59a0776b98, Vercel dpl_BMUekUveyttS5W7vsJ6xJ9hfDiZG. Seven live regression checks passed.
 
 ## Phase 2: search foundations
 
