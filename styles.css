@@ -243,6 +243,7 @@ code {
 /* ---------- Numbers ---------- */
 
 .numbers { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.experience-note { padding-top: 24px; }
 .numbers-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

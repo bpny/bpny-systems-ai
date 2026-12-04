@@ -91,6 +91,18 @@ class SearchFoundations(unittest.TestCase):
             self.assertTrue(read(path).strip())
 
 
+    def test_professional_experience_attribution(self):
+        self.assertIn('Brandon Pierce&rsquo;s professional experience', self.html)
+        self.assertIn('not BPNY client results', self.html)
+        self.assertIn('approximately 1,500 people', self.html)
+        self.assertIn('Up to $3M', self.html)
+        self.assertIn('Over $300K', self.html)
+        self.assertIn('working directly with auditors', self.html)
+        self.assertNotIn('annual vendor savings', self.html)
+        self.assertNotIn('annual technology budgets', self.html)
+        self.assertNotIn('data-count="725"', self.html)
+        self.assertNotIn('data-count="50"', self.html)
+
     def test_service_pages(self):
         for path in SERVICE_PATHS:
             with self.subTest(path=path):
