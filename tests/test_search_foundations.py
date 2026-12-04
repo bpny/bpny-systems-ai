@@ -7,12 +7,15 @@ from pathlib import Path
 import unittest
 from urllib.request import urlopen
 from html.parser import HTMLParser
+from functools import lru_cache
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = 'https://www.bpnyconsulting.tech/'
+SERVICE_PATHS = ['services/fractional-it-consulting/', 'services/ai-readiness-assessment/', 'services/workflow-automation/']
 
 
+@lru_cache(maxsize=None)
 def read(path):
     base = os.environ.get('BPNY_TEST_URL')
     if base:
@@ -20,7 +23,8 @@ def read(path):
         with urlopen(base.rstrip('/') + '/' + request_path, timeout=30) as response:
             assert response.status == 200
             return response.read().decode()
-    return (ROOT / path).read_text()
+    local = ROOT / path
+    return (local / 'index.html' if local.is_dir() else local).read_text()
 
 
 class Document(HTMLParser):
@@ -69,7 +73,8 @@ class SearchFoundations(unittest.TestCase):
     def test_sitemap(self):
         tree = ET.fromstring(read('sitemap.xml'))
         urls = [n.text for n in tree.findall('{*}url/{*}loc')]
-        self.assertEqual(urls, [CANONICAL])
+        expected = [CANONICAL] + [CANONICAL + p for p in SERVICE_PATHS]
+        self.assertEqual(sorted(urls), sorted(expected))
 
     def test_robots(self):
         robots = read('robots.txt')
@@ -84,6 +89,33 @@ class SearchFoundations(unittest.TestCase):
         self.assertIn('Brandon Pierce', self.html)
         for path in ['styles.css', 'assets/site.js', 'assets/halftone.js', 'assets/logo/bpny-wordmark.svg']:
             self.assertTrue(read(path).strip())
+
+
+    def test_service_pages(self):
+        for path in SERVICE_PATHS:
+            with self.subTest(path=path):
+                html = read(path)
+                doc = Document(html)
+                self.assertEqual(sum(t == 'h1' for t, _ in doc.tags), 1)
+                links = [a.get('href') for t, a in doc.tags if t == 'link' and a.get('rel') == 'canonical']
+                self.assertEqual(links, [CANONICAL + path])
+                self.assertIn('/' + path, self.html)
+                self.assertIn('info@bpnyitai.com', html)
+                self.assertIn('Brandon Pierce', html)
+                data = json.loads(html.split('<script type="application/ld+json">')[1].split('</script>')[0])
+                service = next(n for n in data['@graph'] if n['@type'] == 'Service')
+                self.assertEqual(service['url'], CANONICAL + path)
+                self.assertEqual(service['provider']['@id'], CANONICAL + '#business')
+                for other in SERVICE_PATHS:
+                    if other != path:
+                        self.assertIn('/' + other, html)
+                for tag, attrs in doc.tags:
+                    for attr in ('src', 'href'):
+                        value = attrs.get(attr, '')
+                        if value.startswith('/') and not value.startswith('//'):
+                            target = value.split('#')[0].split('?')[0].lstrip('/')
+                            if target:
+                                self.assertTrue(read(target).strip(), target)
 
 
 if __name__ == '__main__':
