@@ -19,11 +19,11 @@
 
 ## Phase 2: search foundations
 
-Implemented in source: canonical URL, metadata, WebSite and ProfessionalService JSON-LD, robots.txt, one-page XML sitemap, legacy-host redirects, repeatable local/live tests.
+Implemented in source: canonical URL, metadata, WebSite and ProfessionalService JSON-LD, robots.txt, XML sitemap, legacy-host redirects, repeatable local/live tests.
 
 Still requires account setup and/or decisions:
 
-1. Verify bpnyconsulting.tech as a Domain property in Google Search Console. Google supplies a unique DNS TXT verification value; never invent one. Verify before claiming ownership success.
+1. Google Search Console Domain ownership confirmed by the user after the supplied TXT record was added and verified through authoritative DNS, Cloudflare DNS and Google DNS. Keep the TXT record in place.
 2. Submit https://www.bpnyconsulting.tech/sitemap.xml and inspect the homepage. Submission is not a guarantee of indexing.
 3. Verify Bing Webmaster Tools, optionally importing an authorized Search Console property.
 4. Choose a measurement provider and privacy approach before adding tracking. The existing mailto form does not prove a delivered inquiry; distinguish intent clicks from actual leads.
@@ -31,12 +31,12 @@ Still requires account setup and/or decisions:
 
 ## Phase 3: service pages
 
-Initial topics, not validated search-volume claims:
-- AI readiness and workflow assessment.
-- Fractional IT consulting.
-- Workflow and onboarding automation.
+Implemented topics, not validated search-volume claims:
+- `/services/fractional-it-consulting/` — lead offer on the homepage.
+- `/services/ai-readiness-assessment/`
+- `/services/workflow-automation/`
 
-For each, confirm scope, audience, deliverables, engagement process and CTA. No invented prices or guarantees. Link pages from homepage and include in sitemap when published.
+Each page explains audience, scope, potential deliverables, preparation, boundaries, FAQs and an email CTA; it links to the other services and founder bio. No invented prices, customer outcomes or support guarantees. Source: `scripts/build_service_pages.py`; generated HTML is committed, requires no deployment build and is fully readable without JavaScript. Sitemap contains the homepage and all three service URLs. Local/live regression checks cover metadata, linked assets, service schema, sitemap membership and discovery from homepage.
 
 ## Phase 4: evidence
 

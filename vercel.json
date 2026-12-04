@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
   "redirects": [
     {
       "source": "/:path*",
@@ -11,6 +12,11 @@
       "source": "/:path*",
       "has": [{"type": "host", "value": "www.bpnyitai.com"}],
       "destination": "https://www.bpnyconsulting.tech/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/services/:service/index.html",
+      "destination": "/services/:service/",
       "permanent": true
     },
     {

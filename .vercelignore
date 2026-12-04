@@ -1,6 +1,7 @@
 .git
 .claude
 tests
+scripts
 docs
 README.md
 **/__pycache__
