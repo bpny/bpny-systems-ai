@@ -40,7 +40,9 @@ Each page explains audience, scope, potential deliverables, preparation, boundar
 
 ## Phase 4: evidence
 
-Confirm biography, photo permission, professional profile URL, and context for existing experience statistics. Separate prior employment experience from BPNY client results. Use only permission-based testimonials. Label demonstrations as demonstrations.
+User-confirmed professional background: currently manages IT innovation and AI at an organization of approximately 1,500 people; managed budgets up to $3M; delivered over $300K in savings. Neither budget period nor savings period was specified, so do not label these annual. SOC 2, PCI and SOX involvement includes managing controls, evidence creation and collection, audit support and management, and direct work with auditors. Attribute these to Brandon's professional experience, not BPNY client outcomes or BPNY-held certifications. LinkedIn is deferred at the user's request.
+
+Remaining: photo permission and any permission-based testimonials or case evidence. Label demonstrations as demonstrations.
 
 ## Phase 5: distribution
 
