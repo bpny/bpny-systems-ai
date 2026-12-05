@@ -158,7 +158,7 @@ def render(page):
         ]
     }
     case_links = {
-        'fractional-it-consulting': ('saas-consolidation', '$160,000 in annual software savings', 'A six-month consolidation combined tool evaluation, stakeholder-led process change, migration and contract negotiation.'),
+        'fractional-it-consulting': ('saas-consolidation', '$160,000 in annual software savings', 'A six-month consolidation combined tool evaluation, process change with key stakeholders, migration and contract negotiation.'),
         'workflow-automation': ('access-automation', 'More than 1,200 requests a year without manual IT handling', 'Dynamic approval routing and integrated provisioning reduced manual coordination while retaining required approvals.'),
         'ai-readiness-assessment': ('ai-documentation', 'When the process changes, the documentation should follow', 'A Slack, Zapier and Notion workflow proposed documentation updates for owner review before publication.')
     }
@@ -183,7 +183,7 @@ def render(page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=paper-ink">
+<link rel="stylesheet" href="/styles.css?v=case-studies-1">
 <link rel="stylesheet" href="/assets/services.css?v=1">
 </head>
 <body class="service-page">
