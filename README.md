@@ -8,7 +8,18 @@ Static HTML, CSS and JavaScript with native Vercel Node endpoints. `node scripts
 
 Service-page copy and markup are maintained in `scripts/build_service_pages.py`. Run `python3 scripts/build_service_pages.py` after edits and commit the generated `services/*/index.html` files and `sitemap.xml`. The generator and development files are excluded from the public output. Direct contact submission stays disabled until email and spam-check configuration is verified; see [contact setup](docs/CONTACT-FORM.md).
 
-## Checks
+## Case studies
+
+Case-study copy, metadata and shared markup are maintained in `scripts/build_case_studies.py`. Run `python3 scripts/build_case_studies.py` after edits and commit the generated `case-studies/**/index.html` files. Styling is in `assets/case-studies.css`; the homepage preview uses `styles.css`. The service generator owns contextual service links and the sitemap, including all four case-study URLs. Regenerate both sets of pages before release:
+
+```sh
+python3 scripts/build_case_studies.py
+python3 scripts/build_service_pages.py
+```
+
+These stories are owner-confirmed accounts of Brandon Pierce's professional experience, not BPNY client engagements or independently audited results. Preserve annual recurring savings periods, the access-request metric's manual-IT-handling scope, required approvals, and AI owner-review/source-channel boundaries. See `docs/CASE-STUDIES.md` for the editorial evidence contract.
+
+## Verification commands
 
 ```sh
 node scripts/build_site.cjs

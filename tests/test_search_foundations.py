@@ -73,7 +73,7 @@ class SearchFoundations(unittest.TestCase):
     def test_sitemap(self):
         tree = ET.fromstring(read('sitemap.xml'))
         urls = [n.text for n in tree.findall('{*}url/{*}loc')]
-        expected = [CANONICAL] + [CANONICAL + p for p in SERVICE_PATHS] + [CANONICAL + 'privacy/']
+        expected = [CANONICAL] + [CANONICAL + p for p in SERVICE_PATHS] + [CANONICAL + 'privacy/'] + [CANONICAL + p for p in ['case-studies/', 'case-studies/saas-consolidation/', 'case-studies/access-automation/', 'case-studies/ai-documentation/']]
         self.assertEqual(sorted(urls), sorted(expected))
 
     def test_robots(self):

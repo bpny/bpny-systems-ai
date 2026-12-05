@@ -157,6 +157,12 @@ def render(page):
             ]}
         ]
     }
+    case_links = {
+        'fractional-it-consulting': ('saas-consolidation', '$160,000 in annual software savings', 'A six-month consolidation combined tool evaluation, process change with key stakeholders, migration and contract negotiation.'),
+        'workflow-automation': ('access-automation', 'More than 1,200 requests a year without manual IT handling', 'Dynamic approval routing and integrated provisioning reduced manual coordination while retaining required approvals.'),
+        'ai-readiness-assessment': ('ai-documentation', 'When the process changes, the documentation should follow', 'A Slack, Zapier and Notion workflow proposed documentation updates for owner review before publication.')
+    }
+    case_slug, case_title, case_summary = case_links[page['slug']]
     mail = 'mailto:info@bpnyitai.com?subject=' + quote('BPNY: ' + page['name'])
     return f'''<!doctype html>
 <html lang="en">
@@ -177,14 +183,14 @@ def render(page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=paper-ink">
+<link rel="stylesheet" href="/styles.css?v=case-studies-1">
 <link rel="stylesheet" href="/assets/services.css?v=1">
 </head>
 <body class="service-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="/" aria-label="BPNY, home"><img src="/assets/logo/bpny-wordmark.svg" alt="BPNY/" width="104" height="40"></a>
-<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#approach">Approach</a><a href="/#about">About</a><a class="button small" href="#contact">Get in touch</a></nav>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a class="nav-cases" href="/case-studies/">Case studies</a><a href="/#approach">Approach</a><a href="/#about">About</a><a class="button small" href="#contact">Get in touch</a></nav>
 </div></header>
 <main id="main">
 <section class="service-opening wrap">
@@ -199,6 +205,7 @@ def render(page):
 <aside class="service-index"><p class="label">In this service</p><nav aria-label="On this page">{index}<a href="#questions">Common questions</a></nav><p class="service-author">Led by <a href="/#about">Brandon Pierce</a><br>IT &amp; AI consulting</p></aside>
 <div class="service-body">{''.join(sections)}
 <section class="service-chapter" id="questions"><h2>Common questions</h2>{faq}</section>
+<section class="service-chapter"><p class="label">Selected professional experience</p><h2><a href="/case-studies/{case_slug}/">{e(case_title)}</a></h2><p>{e(case_summary)}</p><p>Work led or built by Brandon Pierce in professional roles, not BPNY client engagements.</p><a class="link-arrow" href="/case-studies/{case_slug}/">Read the case study</a></section>
 <section class="service-chapter"><h2>Related services</h2><ul class="related-services">{related}</ul></section>
 </div></div>
 <section class="section ink service-contact" id="contact"><div class="wrap">
@@ -221,7 +228,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(page))
         print('Built', target.relative_to(ROOT))
-    urls = [BASE] + [BASE + 'services/' + p['slug'] + '/' for p in PAGES] + [BASE + 'privacy/']
+    urls = [BASE] + [BASE + 'services/' + p['slug'] + '/' for p in PAGES] + [BASE + 'privacy/'] + [BASE + p for p in ['case-studies/', 'case-studies/saas-consolidation/', 'case-studies/access-automation/', 'case-studies/ai-documentation/']]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join('  <url><loc>' + e(url) + '</loc></url>\n' for url in urls)
     xml += '</urlset>\n'

@@ -22,6 +22,16 @@
       "permanent": true
     },
     {
+      "source": "/case-studies/:story/index.html",
+      "destination": "/case-studies/:story/",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/index.html",
+      "destination": "/case-studies/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
