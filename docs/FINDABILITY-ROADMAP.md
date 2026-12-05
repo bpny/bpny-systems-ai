@@ -42,7 +42,9 @@ Each page explains audience, scope, potential deliverables, preparation, boundar
 
 User-confirmed professional background: currently manages IT innovation and AI at an organization of approximately 1,500 people; managed budgets up to $3M; delivered over $300K in savings. Neither budget period nor savings period was specified, so do not label these annual. SOC 2, PCI and SOX involvement includes managing controls, evidence creation and collection, audit support and management, and direct work with auditors. Attribute these to Brandon's professional experience, not BPNY client outcomes or BPNY-held certifications. LinkedIn is deferred at the user's request.
 
-Remaining: photo permission and any permission-based testimonials or case evidence. Label demonstrations as demonstrations.
+Owner-confirmed case studies now have a `/case-studies/` overview and three detail pages: SaaS consolidation ($160,000 annual recurring savings), access automation (more than 1,200 annual requests without manual IT handling, approvals retained), and AI-assisted documentation (selected internal Slack channels → Zapier → owner-only Notion drafts → human review/publication). These are selected professional experience, not BPNY client engagements or independently audited results. Source of truth: `scripts/build_case_studies.py`; claim boundaries: `docs/CASE-STUDIES.md`. Homepage previews, contextual service links and sitemap entries make them discoverable. Publication/indexing verification remains distinct.
+
+Remaining: photo permission and any permission-based testimonials. Label demonstrations as demonstrations.
 
 ## Phase 5: distribution
 
