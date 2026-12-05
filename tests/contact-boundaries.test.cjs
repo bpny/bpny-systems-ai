@@ -39,7 +39,7 @@ test('provider error and timeout never become acceptance',async()=>{for(const op
 test('retry keeps idempotency key when Turnstile token changes',async()=>{
  const a=await run();const b=await run({payload:{...data,turnstileToken:'refreshed-token'}});const c=await run({payload:{...data,message:'Changed synthetic inquiry.'}});
  assert.equal(a.calls[1].opts.headers['Idempotency-Key'],b.calls[1].opts.headers['Idempotency-Key']);assert.notEqual(a.calls[1].opts.headers['Idempotency-Key'],c.calls[1].opts.headers['Idempotency-Key']);
- const outgoing=JSON.parse(a.calls[1].opts.body);assert.deepEqual(outgoing.to,['info@bpnyitai.com']);assert.equal(outgoing.reply_to,data.email);assert.equal(outgoing.from,'BPNY Website <inquiries@notify.bpnyconsulting.tech>');
+ const outgoing=JSON.parse(a.calls[1].opts.body);assert.deepEqual(outgoing.to,['info@bpnyitai.com']);assert.equal(outgoing.reply_to,data.email);assert.equal(outgoing.from,'BPNY Website <inquiries@bpnyconsulting.tech>');
  assert.equal(a.headers['Cache-Control'],'no-store');assert.equal(a.headers['X-Content-Type-Options'],'nosniff');
 });
 test('rejects tokens over the documented Turnstile maximum',async()=>{const r=await run({payload:{...data,turnstileToken:'x'.repeat(2049)}});assert.equal(r.statusCode,400);assert.equal(r.calls.length,0);});
