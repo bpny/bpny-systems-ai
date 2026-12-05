@@ -73,7 +73,7 @@ class SearchFoundations(unittest.TestCase):
     def test_sitemap(self):
         tree = ET.fromstring(read('sitemap.xml'))
         urls = [n.text for n in tree.findall('{*}url/{*}loc')]
-        expected = [CANONICAL] + [CANONICAL + p for p in SERVICE_PATHS]
+        expected = [CANONICAL] + [CANONICAL + p for p in SERVICE_PATHS] + [CANONICAL + 'privacy/']
         self.assertEqual(sorted(urls), sorted(expected))
 
     def test_robots(self):
@@ -102,6 +102,19 @@ class SearchFoundations(unittest.TestCase):
         self.assertNotIn('annual technology budgets', self.html)
         self.assertNotIn('data-count="725"', self.html)
         self.assertNotIn('data-count="50"', self.html)
+
+    def test_privacy_notice(self):
+        html = read('privacy/')
+        self.assertIn('<h1', html)
+        self.assertIn('Privacy', html)
+        self.assertIn('info@bpnyitai.com', html)
+        self.assertIn('href="/privacy/"', self.html)
+        self.assertIn(CANONICAL + 'privacy/', read('sitemap.xml'))
+
+    def test_public_phone(self):
+        self.assertIn('href="tel:+17165798965"', self.html)
+        for path in SERVICE_PATHS:
+            self.assertIn('href="tel:+17165798965"', read(path))
 
     def test_service_pages(self):
         for path in SERVICE_PATHS:

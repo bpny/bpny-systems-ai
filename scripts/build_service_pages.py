@@ -204,11 +204,11 @@ def render(page):
 <section class="section ink service-contact" id="contact"><div class="wrap">
 <p class="label">A useful first conversation</p><h2 class="display-l">Bring the problem.<br>We’ll work out the next step.</h2>
 <p class="body-l">Tell us about your team, the systems involved and what is getting in the way. We’ll discuss fit and scope before making commitments. Please keep sensitive information out of your introductory email.</p>
-<div class="actions"><a class="button" href="{mail}">Email about this service</a><a class="link-arrow" href="/#contact">Use the inquiry form</a></div>
+<div class="actions"><a class="button" href="{mail}">Email about this service</a><a class="link-arrow" href="tel:+17165798965">Call (716) 579-8965</a><a class="link-arrow" href="/#contact">Use the inquiry form</a></div>
 <p class="contact-note">The email button opens your email app; it does not send a message automatically. You can also write to <a href="mailto:info@bpnyitai.com">info@bpnyitai.com</a>.</p>
 </div></section>
 </main>
-<footer class="site-footer"><div class="wrap footer-inner"><a href="/" aria-label="BPNY, home"><img src="/assets/logo/bpny-wordmark.svg" alt="BPNY/" width="88" height="34"></a><span class="label">BPNY · IT &amp; AI consulting · East Aurora, NY</span><a href="mailto:info@bpnyitai.com">info@bpnyitai.com</a></div></footer>
+<footer class="site-footer"><div class="wrap footer-inner"><a href="/" aria-label="BPNY, home"><img src="/assets/logo/bpny-wordmark.svg" alt="BPNY/" width="88" height="34"></a><span class="label">BPNY · IT &amp; AI consulting · East Aurora, NY</span><a href="mailto:info@bpnyitai.com">info@bpnyitai.com</a><a href="/privacy/">Privacy</a></div></footer>
 <script type="application/ld+json">{json.dumps(schema, indent=2)}</script>
 </body>
 </html>
@@ -221,7 +221,7 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(page))
         print('Built', target.relative_to(ROOT))
-    urls = [BASE] + [BASE + 'services/' + p['slug'] + '/' for p in PAGES]
+    urls = [BASE] + [BASE + 'services/' + p['slug'] + '/' for p in PAGES] + [BASE + 'privacy/']
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join('  <url><loc>' + e(url) + '</loc></url>\n' for url in urls)
     xml += '</urlset>\n'

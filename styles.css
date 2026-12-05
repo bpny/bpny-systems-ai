@@ -240,6 +240,11 @@ code {
 .lines.is-in .line:nth-child(2) > span { transition-delay: .12s; }
 .lines.is-in .line:nth-child(3) > span { transition-delay: .24s; }
 
+/* Honeypot: outside the visual and keyboard flow, never a user requirement. */
+.form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#inquiry-status { overflow-wrap: anywhere; }
+.button:disabled { opacity: .6; cursor: wait; }
+
 /* ---------- Numbers ---------- */
 
 .numbers { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
