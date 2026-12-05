@@ -26,7 +26,7 @@ Still requires account setup and/or decisions:
 1. Google Search Console Domain ownership confirmed by the user after the supplied TXT record was added and verified through authoritative DNS, Cloudflare DNS and Google DNS. Keep the TXT record in place.
 2. Sitemap submitted in Search Console and read back as Success, with four discovered pages at submission. Homepage inspection reports Page is indexed. Indexing requests for all three service pages were accepted into the crawl queue; exact readbacks are stored in docs/SEARCH-SETUP.json. Submission and crawl-queue acceptance are not indexing guarantees.
 3. Verify Bing Webmaster Tools, optionally importing an authorized Search Console property.
-4. Choose a measurement provider and privacy approach before adding tracking. The existing mailto form does not prove a delivered inquiry; distinguish intent clicks from actual leads.
+4. Direct inquiry delivery, click-to-call and a privacy notice are deployed. The live form passed real Turnstile/server validation and Resend reports the labeled test delivered. Do not count acceptance or a call click as a confirmed sales lead. Analytics/provider selection remains pending; no tracking was added.
 5. Confirm official LinkedIn and other profile URLs before adding sameAs references.
 
 ## Phase 3: service pages
