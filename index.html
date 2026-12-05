@@ -272,7 +272,7 @@
           <div class="contact-copy">
             <p class="label" data-reveal>Start small</p>
             <h2 id="contact-title" class="display-l" data-reveal>Bring the messy workflow, the mystery app bill, or the AI idea.</h2>
-            <p class="body-l" data-reveal>
+            <p class="body-l" id="contact-mode" data-reveal>
               No giant overhaul, no 40-slide deck. Tell us a little about your team and what&rsquo;s
               slowing you down. The form opens an email with your details, so there&rsquo;s no
               platform in between.
@@ -281,10 +281,15 @@
               <span class="label">Or write directly</span>
               <a href="mailto:info@bpnyitai.com">info@bpnyitai.com</a>
             </p>
+            <p class="direct" data-reveal>
+              <span class="label">Or call &mdash; consultations by arrangement</span>
+              <a href="tel:+17165798965">(716) 579-8965</a>
+            </p>
           </div>
 
           <form
             class="form"
+            id="inquiry-form"
             action="mailto:info@bpnyitai.com?subject=BPNY%20consultation"
             method="post"
             enctype="text/plain"
@@ -326,8 +331,13 @@
               <label for="message">What&rsquo;s going on?</label>
               <textarea id="message" name="Message" rows="4" placeholder="A few sentences is plenty."></textarea>
             </div>
+            <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <div id="inquiry-security" class="full"></div>
             <div class="full">
-              <button class="button" type="submit">Send the details</button>
+              <p id="inquiry-status" role="status" aria-live="polite"></p>
+              <button class="button" type="submit">Open email with these details</button>
+              <p id="contact-privacy-mode" class="muted"></p>
+              <p class="muted">Your details are used to respond to your inquiry. Please don&rsquo;t include passwords or confidential records. <a href="/privacy/">Privacy &amp; contact information</a>.</p>
             </div>
           </form>
         </div>
@@ -340,7 +350,8 @@
         <span class="label">BPNY &middot; IT &amp; AI consulting &middot; East Aurora, NY &middot; Serving the U.S.</span>
         <span class="footer-links">
           <a href="mailto:info@bpnyitai.com">info@bpnyitai.com</a>
-          <span class="label">@BPNY_IT</span>
+          <a href="tel:+17165798965">(716) 579-8965</a>
+          <a href="/privacy/">Privacy</a>
         </span>
       </div>
     </footer>
@@ -373,6 +384,7 @@
             },
             "description": "Practical IT and AI consulting for small businesses, founders and growing teams across the United States. Based in East Aurora, NY.",
             "email": "info@bpnyitai.com",
+            "telephone": "+17165798965",
             "founder": {
               "@type": "Person",
               "name": "Brandon Pierce",
@@ -400,5 +412,6 @@
     </script>
     <script src="assets/halftone.js" defer></script>
     <script src="assets/site.js" defer></script>
+    <script src="assets/contact.js" defer></script>
   </body>
 </html>

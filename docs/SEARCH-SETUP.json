@@ -1,0 +1,29 @@
+{
+  "sitemap": {
+    "url": "https://www.bpnyconsulting.tech/sitemap.xml",
+    "submission": "Success",
+    "discoveredPages": 4
+  },
+  "pages": [
+    {
+      "url": "https://www.bpnyconsulting.tech/",
+      "indexing": "Page is indexed",
+      "requested": false
+    },
+    {
+      "url": "https://www.bpnyconsulting.tech/services/fractional-it-consulting/",
+      "indexing": "Discovered - currently not indexed",
+      "requested": true
+    },
+    {
+      "url": "https://www.bpnyconsulting.tech/services/ai-readiness-assessment/",
+      "indexing": "Discovered - currently not indexed",
+      "requested": true
+    },
+    {
+      "url": "https://www.bpnyconsulting.tech/services/workflow-automation/",
+      "indexing": "URL is unknown to Google",
+      "requested": true
+    }
+  ]
+}
